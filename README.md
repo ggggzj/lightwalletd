@@ -166,6 +166,23 @@ lightwalletd caches all blocks, which takes about an hour the first time it runs
 lightwalletd. During this syncing, lightwalletd is fully available,
 but block fetches are slower until the download completes.
 
+The [health check](#health-check) reports the backend node's `blockHeight`.
+To check the local cache, look for these messages at the default info log level:
+
+- `Adding block to cache` shows a height and hash already stored. During a
+  fast sync, lightwalletd skips some progress messages.
+- `Waiting for block: 380642` means the cache matched the backend tip at
+  **380641** when the message was logged. The number in the message is the
+  next height the cache expects.
+
+The backend itself may still be syncing. For an optional public cross-check,
+use `chainName` from the health check to pick a Zcash explorer for the same
+network (`main` or `test`). [Chain.Love](https://zcash.chain.love/toolbox/explorers)
+lists explorers by network and search capabilities. Choose one with block
+search. Look up the height from an `Adding block to cache` message and
+compare the full block hash with the one in that message. Skip this check
+on regtest.
+
 After syncing, lightwalletd will start almost immediately,
 because the blocks are cached in local files (by default, within
 `/var/lib/lightwalletd/db`; you can specify a different location using
